@@ -84,3 +84,56 @@ figure figcaption {
 main h2 {
   text-align: center;
 }
+
+.uranai-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.uranai-result__message {
+  line-height: 1.4;
+}
+
+.uranai-result__rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1em;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background-color: #2563eb;
+  color: #fff;
+  font-size: 4rem;
+  font-weight: 700;
+  box-shadow: rgba(0, 0, 0, 0.1) 0 8px 24px -6px;
+}
+
+.uranai-result__rank span {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.uranai-result__rank--1 {
+  background-color: #2563eb;
+}
+
+.uranai-result__rank--2 {
+  background-color: #15803d;
+}
+
+.uranai-result__rank--3 {
+  background-color: #b45309;
+}
+
+.uranai-result__rank--4 {
+  background-color: #6d28d9;
+}
+
+.uranai-result__rank--5 {
+  background-color: #b91c1c;
+}
