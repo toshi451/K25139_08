@@ -109,3 +109,7 @@ figure figcaption {
 main h2 {
   text-align: center;
 }
+
+.status.is-true {
+  color: red; /* trueのとき */
+}
