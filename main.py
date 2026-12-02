@@ -94,33 +94,41 @@ def uranai():
 def uranai_play():
 
     results_table = [5, 1, 3, 2, 4]
+    result_messages = {
+        1: "今日は慎重な行動を心がけるとよさそうです。",
+        2: "身近な人との会話に小さな幸運がありそうです。",
+        3: "いつも通りに過ごすことで安定した一日になりそうです。",
+        4: "新しいことに挑戦するとよい流れをつかめそうです。",
+        5: "運勢は最高！自信を持って行動するとよい一日になりそうです。",
+    }
     name = request.form.get("name", "").strip()
-    if not name:
-        name = "名無しさん"
-    # 現在日付を yyyyMMdd 形式の整数にする例 (例: 20261116)
+    birthday_str = request.form.get("birthday", "").strip()
     today_int = int(datetime.now().strftime("%Y%m%d"))
 
-    # ハイフン区切りの日付文字列("2005-04-01")を検証して yyyyMMdd 形式の整数にする例
-    # 不正な日付や未入力の場合は ValueError が発生するため try ~ except で捕捉できます
-    birthday_str = request.form.get("birthday", None)
-    if not birthday_str:
-        return "誕生日を入力してください。"
-    try:
-        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
-    except ValueError:
-        return "不正な日付形式です。"
-    birth_int = int(birth_date.strftime("%Y%m%d"))
+    input_error = not name or not birthday_str
+    if not input_error:
+        try:
+            birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+        except ValueError:
+            input_error = True
 
-    diff = abs(today_int - birth_int)
-    index = (diff * len(name)) % 5
-    uranai_rank = results_table[index]  # 1〜5の数値が入る
-
+    if input_error:
+        uranai_rank = 1
+        result_message = "入力不備で占えませんでした"
+    else:
+        birth_int = int(birth_date.strftime("%Y%m%d"))
+        diff = abs(today_int - birth_int)
+        index = (diff * len(name)) % 5
+        uranai_rank = results_table[index]
+        result_message = result_messages[uranai_rank]
 
     # 占いの結果を表示するテンプレートを呼び出し
     return render_template('uranai_play.html',
                             name=name,
                             uranai_rank=uranai_rank,
                             today=today_int,
+                            result_message=result_message,
+                            input_error=input_error,
                            )
 
 
