@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -71,8 +72,36 @@ def uranai():
 
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
+
+    results_table = [5, 1, 3, 2, 4]
+    name = request.form.get("name", "").strip()
+    if not name:
+        name = "名無しさん"
+    # 現在日付を yyyyMMdd 形式の整数にする例 (例: 20261116)
+    today_int = int(datetime.now().strftime("%Y%m%d"))
+
+    # ハイフン区切りの日付文字列("2005-04-01")を検証して yyyyMMdd 形式の整数にする例
+    # 不正な日付や未入力の場合は ValueError が発生するため try ~ except で捕捉できます
+    birthday_str = request.form.get("birthday", None)
+    if not birthday_str:
+        return "誕生日を入力してください。"
+    try:
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+    except ValueError:
+        return "不正な日付形式です。"
+    birth_int = int(birth_date.strftime("%Y%m%d"))
+
+    diff = abs(today_int - birth_int)
+    index = (diff * len(name)) % 5
+    uranai_rank = results_table[index]  # 1〜5の数値が入る
+
+
     # 占いの結果を表示するテンプレートを呼び出し
-    return render_template('uranai_play.html')
+    return render_template('uranai_play.html',
+                            name=name,
+                            uranai_rank=uranai_rank,
+                            today=today_int,
+                           )
 
 
 
